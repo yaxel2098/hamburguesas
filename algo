@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BurgerHouse - Las Mejores Hamburguesas</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background-color: #faf5ef; }
+        header { background-color: #d32f2f; color: white; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 10; }
+        header img { width: 70px; vertical-align: middle; margin-right: 10px; }
+        nav { background-color: #333; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; }
+        nav a { color: white; text-decoration: none; font-weight: bold; margin: 0 10px; }
+        .nav-links { display: flex; }
+        .menu-btn { display: none; font-size: 25px; color: white; cursor: pointer; }
+        @media(max-width: 768px){ .nav-links { display: none; flex-direction: column; background: #333; position: absolute; top: 60px; right: 0; width: 200px; padding: 10px; } .menu-btn { display: block; } }
+        .hero { background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349'); background-size: cover; background-position: center; height: 350px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; text-shadow: 3px 3px 8px #000; animation: fadeIn 2s forwards; }
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+        section { padding: 40px; text-align: center; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+        .card { background-color: white; border-radius: 10px; padding: 15px; box-shadow: 0px 4px 10px rgba(0,0,0,0.2); transition: transform .3s; }
+        .card:hover { transform: scale(1.03); }
+        .card img { width: 100%; border-radius: 10px; }
+        .cart-btn { background:#d32f2f; color:white; border:none; padding:10px; border-radius:8px; margin-top:10px; cursor:pointer; }
+        .cart-btn:hover { background:#b71c1c; }
+        #carrito { background:white; padding:20px; border-radius:10px; width:300px; margin:auto; box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+        footer { background-color: #333; color: white; text-align: center; padding: 15px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png"> <strong>BurgerHouse</strong>
+</header>
+
+<nav>
+    <div style="color:white; font-size:20px; font-weight:bold;">🍔 BurgerHouse</div>
+    <div class="menu-btn">☰</div>
+    <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#menu">Menú</a>
+        <a href="#nosotros">Sobre Nosotros</a>
+        <a href="#promos">Promociones</a>
+        <a href="#carrito-section">Carrito</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+</nav>
+
+<section id="inicio" class="hero">¡Sabor que conquista!</section>
+
+<section id="menu">
+    <h2>Nuestro Menú</h2>
+    <div class="menu-grid">
+        <div class="card">
+            <img src="https://www.serargentino.com/public/images/2021/01/16109941330-17-burger-773x458.jpg"><h3>Hamburguesa Clásica - $80</h3>
+            <button class="cart-btn" onclick="addToCart('Hamburguesa Clásica',80)">Agregar al carrito</button>
+        </div>
+        <div class="card">
+            <img src="https://th.bing.com/th/id/R.6fcb4e62d907f1d4dd75cb014c42c154?rik=W8AROPN9e20dxA&pid=ImgRaw&r=0"><h3>Hamburguesa BBQ - $95</h3>
+            <button class="cart-btn" onclick="addToCart('Hamburguesa BBQ',95)">Agregar al carrito</button>
+        </div>
+        <div class="card">
+            <img src="https://bambuleburger.com/wp-content/uploads/2024/05/hamburguesa-doble-carne-1.jpg"><h3>Doble Carne - $110</h3>
+            <button class="cart-btn" onclick="addToCart('Doble Carne',110)">Agregar al carrito</button>
+        </div>
+<div class="card">
+<img src="https://th.bing.com/th/id/R.3e5134c865a83fa057193bccb1085aef?rik=hZ3ziYRkoDYKPQ&pid=ImgRaw&r=0"><h3>Papas Fritas - $45</h3>
+<button class="cart-btn" onclick="addToCart('Papas Fritas',45)">Agregar al carrito</button>
+</div>
+<div class="card">
+<img src="https://th.bing.com/th/id/OIP.36HqkB5s3ZJJhEEcbBY-SgHaE8?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"><h3>Refresco - $25</h3>
+<button class="cart-btn" onclick="addToCart('Refresco',25)">Agregar al carrito</button>
+    </div>
+</section>
+
+<section id="nosotros">
+    <h2>Sobre Nosotros</h2>
+    <p>Somos una empresa comprometida con ofrecer hamburguesas de calidad, sabor auténtico y excelente servicio.</p>
+</section>
+
+<section id="promos">
+    <h2>Promociones</h2>
+    <p>🔥 Lunes: Combo clásico + papas + bebida por $110<br>🔥 Viernes: 2x1 en hamburguesa BBQ después de las 6 PM</p>
+</section>
+
+<section id="carrito-section">
+    <h2>Carrito</h2>
+    <div id="carrito">Carrito vacío</div>
+</section>
+
+<section id="contacto">
+    <h2>Contacto</h2>
+    <div class="contact-box">
+        <input type="text" placeholder="Tu nombre">
+        <input type="email" placeholder="Correo electrónico">
+        <textarea rows="4" placeholder="Mensaje"></textarea>
+        <button>Enviar</button>
+    </div>
+</section>
+
+<footer>© 2025 BurgerHouse | Todos los derechos reservados</footer>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', e => {
+        if(link.getAttribute('href').startsWith('#')){
+            e.preventDefault();
+            document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+        }
+    });
+});
+
+// Mobile menu toggle
+const menuBtn = document.querySelector('.menu-btn');
+const navLinks = document.querySelector('.nav-links');
+menuBtn.addEventListener('click', () => {
+    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+});
+
+// Carrito de compras
+let carrito = [];
+function addToCart(producto, precio){ carrito.push({producto, precio}); renderCarrito(); }
+function renderCarrito(){
+    const container = document.getElementById('carrito');
+    if(carrito.length===0){ container.innerHTML = 'Carrito vacío'; return; }
+    let total = 0;
+    let html = '<h3>Productos:</h3>';
+    carrito.forEach(item=>{ html += `<p>🍔 ${item.producto} - $${item.precio}</p>`; total+=item.precio; });
+    html += `<h3>Total: $${total}</h3>`;
+    container.innerHTML = html;
+}
+</script>
+
+
+
+<!-- NUEVA SECCIÓN DE PAGOS -->
+<section id="pago">
+    <h2>Pago</h2>
+    <div class="contact-box">
+        <h3>Información de pago</h3>
+        <input type="text" placeholder="Nombre completo">
+        <input type="text" placeholder="Número de tarjeta">
+        <input type="text" placeholder="MM/AA">
+        <input type="text" placeholder="CVV">
+        <button onclick="pagar()">Procesar pago</button>
+        <p id="pago-msg"></p>
+    </div>
+</section>
+
+<script>
+function pagar(){
+    document.getElementById('pago-msg').innerHTML = ✔️ Pago procesado con éxito";
+}
+</script>
+
+
+
+<!-- SISTEMA DE PEDIDOS -->
+<section id="pedido">
+    <h2>Confirmación de Pedido</h2>
+    <div class="contact-box">
+        <button onclick="generarPedido()">Generar Número de Pedido</button>
+        <p id="pedido-msg"></p>
+    </div>
+</section>
+
+<!-- VALIDACIÓN DE PAGO MEJORADA -->
+<script>
+function pagar(){
+    const msg = document.getElementById('pago-msg');
+    msg.style.color = 'red';
+
+    let inputs = document.querySelectorAll('#pago input');
+    for(let inp of inputs){
+        if(inp.value.trim()===''){
+            msg.innerHTML = '⚠️ Completa todos los campos.';
+            return;
+        }
+    }
+
+    msg.style.color = 'green';
+    msg.innerHTML = '✔️ Pago procesado con éxito';
+}
+
+// sistema de pedido
+function generarPedido(){
+    const id = Math.floor(Math.random()*900000)+100000;
+    document.getElementById('pedido-msg').innerHTML = '📦 Tu número de pedido es: <strong>'+id+'</strong>';
+}
+</script>
+
+</body>
+</html>
